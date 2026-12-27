@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Levain",
+  "description": "An interactive, spatial artisan bakery and specialty café experience with live GPS routing, camera QR scanning, Telegram Mini App & TON loyalty rewards, visual table reservations, and a wait-time arcade.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
