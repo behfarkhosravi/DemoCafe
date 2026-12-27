@@ -24,11 +24,14 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Build static site
+        env:
+          NODE_ENV: production
         run: npm run build
 
       - name: Push compiled dist to gh-pages branch
         run: |
           touch dist/.nojekyll
+          cp dist/index.html dist/404.html
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           cd dist

@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { TonConnectUI } from '@tonconnect/ui';
+import type { TonConnectUI } from '@tonconnect/ui';
 import {
   INITIAL_COMMUNITY_GIFTS,
   INITIAL_STAMPS,
@@ -103,7 +103,30 @@ interface StoredState {
 function loadStoredState(): Partial<StoredState> {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    return {
+      lang: parsed.lang === 'en' ? 'en' : 'fa',
+      theme: parsed.theme === 'golden' ? 'golden' : 'morning',
+      hintsEnabled: typeof parsed.hintsEnabled === 'boolean' ? parsed.hintsEnabled : true,
+      tokens: typeof parsed.tokens === 'number' && Number.isFinite(parsed.tokens) ? parsed.tokens : undefined,
+      ledger: Array.isArray(parsed.ledger) ? parsed.ledger : undefined,
+      stamps: Array.isArray(parsed.stamps) ? parsed.stamps : undefined,
+      communityGifts: Array.isArray(parsed.communityGifts) ? parsed.communityGifts : undefined,
+      reservations: Array.isArray(parsed.reservations) ? parsed.reservations : undefined,
+      arcadeBest:
+        parsed.arcadeBest && typeof parsed.arcadeBest === 'object'
+          ? {
+              ovenRush: Number(parsed.arcadeBest.ovenRush) || 0,
+              baristaPour: Number(parsed.arcadeBest.baristaPour) || 0,
+            }
+          : undefined,
+      demoWalletAddress:
+        typeof parsed.demoWalletAddress === 'string' ? parsed.demoWalletAddress : null,
+      simulatedTg: Boolean(parsed.simulatedTg),
+      activeTable: typeof parsed.activeTable === 'string' ? parsed.activeTable : null,
+    };
   } catch {
     return {};
   }
@@ -328,34 +351,39 @@ export const CafeProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   useEffect(() => {
-    try {
-      const tg = (
-        window as unknown as {
-          Telegram?: {
-            WebApp?: {
-              ready: () => void;
-              expand: () => void;
-              initDataUnsafe?: { user?: { id: number; username?: string; first_name?: string } };
+    const syncTelegramUser = (): boolean => {
+      try {
+        const tg = (
+          window as unknown as {
+            Telegram?: {
+              WebApp?: {
+                ready: () => void;
+                expand: () => void;
+                initDataUnsafe?: { user?: { id: number; username?: string; first_name?: string } };
+              };
             };
-          };
-        }
-      ).Telegram?.WebApp;
+          }
+        ).Telegram?.WebApp;
 
-      if (tg?.initDataUnsafe?.user) {
-        tg.ready();
-        tg.expand();
-        const u = tg.initDataUnsafe.user;
-        setTgUser({
-          id: u.id,
-          username: u.username,
-          firstName: u.first_name || 'Guest',
-          isSimulated: false,
-        });
-        return;
+        if (tg?.initDataUnsafe?.user) {
+          tg.ready();
+          tg.expand();
+          const u = tg.initDataUnsafe.user;
+          setTgUser({
+            id: u.id,
+            username: u.username,
+            firstName: u.first_name || 'Guest',
+            isSimulated: false,
+          });
+          return true;
+        }
+      } catch {
+        // Fallback
       }
-    } catch {
-      // Fallback
-    }
+      return false;
+    };
+
+    if (syncTelegramUser()) return;
 
     if (simulatedTg) {
       setTgUser({
@@ -367,33 +395,17 @@ export const CafeProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } else {
       setTgUser(null);
     }
+
+    const timer = window.setTimeout(syncTelegramUser, 1200);
+    return () => window.clearTimeout(timer);
   }, [simulatedTg]);
 
+  const tonUnsubscribeRef = useRef<(() => void) | null>(null);
+
   useEffect(() => {
-    try {
-      const instance = new TonConnectUI({
-        manifestUrl: new URL('./tonconnect-manifest.json', window.location.href).href,
-      });
-      tonConnectRef.current = instance;
-
-      const unsubscribe = instance.onStatusChange((wallet) => {
-        if (wallet?.account?.address) {
-          const addr = wallet.account.address;
-          setTonWallet({
-            connected: true,
-            address: addr,
-            shortAddress: shortenAddress(addr),
-            walletName: wallet.device?.appName || 'TON Wallet',
-          });
-        }
-      });
-
-      return () => {
-        unsubscribe();
-      };
-    } catch {
-      // Safe fallback
-    }
+    return () => {
+      tonUnsubscribeRef.current?.();
+    };
   }, []);
 
   useEffect(() => {
@@ -498,13 +510,29 @@ export const CafeProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const openTonConnect = useCallback(async () => {
     haptic('medium');
-    if (tonConnectRef.current) {
-      try {
-        await tonConnectRef.current.openModal();
-        return;
-      } catch {
-        // Fallback
+    try {
+      if (!tonConnectRef.current) {
+        const { TonConnectUI: TonConnectCtor } = await import('@tonconnect/ui');
+        const instance = new TonConnectCtor({
+          manifestUrl: new URL('./tonconnect-manifest.json', window.location.href).href,
+        });
+        tonConnectRef.current = instance;
+        tonUnsubscribeRef.current = instance.onStatusChange((wallet) => {
+          if (wallet?.account?.address) {
+            const addr = wallet.account.address;
+            setTonWallet({
+              connected: true,
+              address: addr,
+              shortAddress: shortenAddress(addr),
+              walletName: wallet.device?.appName || 'TON Wallet',
+            });
+          }
+        });
       }
+      await tonConnectRef.current.openModal();
+      return;
+    } catch {
+      // Fallback below
     }
     showToast(
       lang === 'fa'
