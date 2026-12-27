@@ -25,13 +25,13 @@ export const CAFE_LOCATION = {
   hours: { fa: 'همه‌روزه ۷:۳۰ تا ۲۳:۰۰', en: 'Daily 07:30 – 23:00' },
 };
 
-export const HERO_CAFE_IMAGE = '/src/assets/images/cafe_interior_wide_1798358726866.jpg';
+export const HERO_CAFE_IMAGE = './src/assets/images/cafe_interior_wide_1798358726866.jpg';
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'gal-main-hall',
     category: 'spaces',
-    image: '/src/assets/images/cafe_interior_wide_1798358726866.jpg',
+    image: './src/assets/images/cafe_interior_wide_1798358726866.jpg',
     title: { fa: 'تالار اصلی و پیشخوان بلوط', en: 'Main Hall & Oak Counter' },
     subtitle: { fa: 'نور طبیعی صبحگاهی · معماری تراورتن', en: 'Morning Daylight · Travertine Stone' },
     caption: {
@@ -44,7 +44,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'gal-espresso-bar',
     category: 'spaces',
-    image: '/src/assets/images/cafe_espresso_bar_1798358726705.jpg',
+    image: './src/assets/images/cafe_espresso_bar_1798358726705.jpg',
     title: { fa: 'اسپرسو بار و دم‌آوری دستی', en: 'Walnut Espresso & Brew Bar' },
     subtitle: { fa: 'دم‌آوری سینگل‌اوریجین · ۹۳ درجه', en: 'Single-Origin Extraction · 93°C' },
     caption: {
@@ -57,7 +57,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'gal-olive-courtyard',
     category: 'spaces',
-    image: '/src/assets/images/cafe_courtyard_patio_1798358727364.jpg',
+    image: './src/assets/images/cafe_courtyard_patio_1798358727364.jpg',
     title: { fa: 'حیاط درختان زیتون', en: 'Olive Courtyard Patio' },
     subtitle: { fa: 'فضای باز · مناسب گپ و مطالعه', en: 'Open Air · Shaded Bistro Seating' },
     caption: {
@@ -70,7 +70,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'gal-stone-hearth',
     category: 'spaces',
-    image: '/src/assets/images/cafe_hearth_oven_1798358728688.jpg',
+    image: './src/assets/images/cafe_hearth_oven_1798358728688.jpg',
     title: { fa: 'تنور سنگی و اتاق تخمیر', en: 'Stone Deck Hearth & Cooling Racks' },
     subtitle: { fa: 'پخت در ۲۵۰° · ۶ بچ روزانه', en: '250°C Steam Deck · 6 Daily Drops' },
     caption: {
@@ -83,7 +83,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'gal-turkish-sand',
     category: 'craft',
-    image: '/src/assets/images/coffee_turkish_sand_1798358728693.jpg',
+    image: './src/assets/images/coffee_turkish_sand_1798358728693.jpg',
     title: { fa: 'قهوه ترک روی شن داغ', en: 'Sand-Brewed Copper Cezve' },
     subtitle: { fa: 'دم‌آوری سنتی · نبات زعفرانی', en: 'Heated Sand · Saffron Rock Candy' },
     caption: {
@@ -96,7 +96,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'gal-matcha-tonic',
     category: 'craft',
-    image: '/src/assets/images/drink_matcha_tonic_1798358729094.jpg',
+    image: './src/assets/images/drink_matcha_tonic_1798358729094.jpg',
     title: { fa: 'ماچا تونیک و بهارنارنج', en: 'Ceremonial Matcha & Neroli Tonic' },
     subtitle: { fa: 'تک‌باغ اوجی · خنک و گازدار', en: 'Single-Cultivar Uji · Chilled' },
     caption: {
@@ -138,7 +138,7 @@ export const MENU_ITEMS: MenuItem[] = [
     batchInfo: { fa: 'خروج از فر ۱۲ دقیقه پیش · ۴۱ درجه', en: 'Baked 12m ago · 41°C' },
     priceToman: 165000,
     crumbReward: 10,
-    image: '/src/assets/images/pastry_croissant_1798355584669.jpg',
+    image: './src/assets/images/pastry_croissant_1798355584669.jpg',
     fallbackGlyph: 'croissant',
   },
   {
@@ -170,7 +170,7 @@ export const MENU_ITEMS: MenuItem[] = [
     batchInfo: { fa: 'فر سنگی · دمای ۴۴ درجه', en: 'Deck Oven · 44°C' },
     priceToman: 220000,
     crumbReward: 15,
-    image: '/src/assets/images/bread_sourdough_1798355585269.jpg',
+    image: './src/assets/images/bread_sourdough_1798355585269.jpg',
     fallbackGlyph: 'sourdough',
   },
   {
@@ -202,7 +202,7 @@ export const MENU_ITEMS: MenuItem[] = [
     batchInfo: { fa: 'کالیبره صبح · ۱۹ گرم به ۳۸ گرم', en: 'Dialed 07:30 · 19g in / 38g out' },
     priceToman: 145000,
     crumbReward: 10,
-    image: '/src/assets/images/coffee_cortado_1798355585644.jpg',
+    image: './src/assets/images/coffee_cortado_1798355585644.jpg',
     fallbackGlyph: 'cortado',
   },
   {
@@ -234,7 +234,7 @@ export const MENU_ITEMS: MenuItem[] = [
     batchInfo: { fa: 'دم‌آوری ۳ دقیقه · همراه نبات زعفرانی', en: '3-min sand brew · Saffron candy' },
     priceToman: 135000,
     crumbReward: 15,
-    image: '/src/assets/images/coffee_turkish_sand_1798358728693.jpg',
+    image: './src/assets/images/coffee_turkish_sand_1798358728693.jpg',
     fallbackGlyph: 'turkish',
   },
   {
@@ -266,7 +266,7 @@ export const MENU_ITEMS: MenuItem[] = [
     batchInfo: { fa: 'بچ محدود · ۷ عدد باقی‌مانده', en: 'Limited Batch · 7 remaining' },
     priceToman: 195000,
     crumbReward: 20,
-    image: '/src/assets/images/pastry_brioche_1798355586691.jpg',
+    image: './src/assets/images/pastry_brioche_1798355586691.jpg',
     fallbackGlyph: 'brioche',
   },
   {
@@ -298,7 +298,7 @@ export const MENU_ITEMS: MenuItem[] = [
     batchInfo: { fa: 'تازه و بدون شکر افزوده', en: 'Whisked to order · Zero sugar' },
     priceToman: 185000,
     crumbReward: 12,
-    image: '/src/assets/images/drink_matcha_tonic_1798358729094.jpg',
+    image: './src/assets/images/drink_matcha_tonic_1798358729094.jpg',
     fallbackGlyph: 'matcha',
   },
 ];

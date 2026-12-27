@@ -372,7 +372,7 @@ export const CafeProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     try {
       const instance = new TonConnectUI({
-        manifestUrl: `${window.location.origin}/tonconnect-manifest.json`,
+        manifestUrl: new URL('./tonconnect-manifest.json', window.location.href).href,
       });
       tonConnectRef.current = instance;
 
