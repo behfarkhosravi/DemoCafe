@@ -688,21 +688,21 @@ export const IDEA_NOTES: Record<OwnerHintId, OwnerHintContent> = {
   },
   'fal-ghahve': {
     title: {
-      fa: 'فال قهوه هوشمند با پرداخت توکن $CRUMB',
-      en: 'AI Fāl-e Ghahveh (Token-Gated)',
+      fa: 'فال قهوه تعاملی با پرداخت توکن $CRUMB',
+      en: 'Interactive Fāl-e Ghahveh (Headless)',
     },
     summary: {
-      fa: 'یکی از سرگرمی‌های داخل آرکید: مهمان عکس ته فنجان قهوه را آپلود یا ثبت می‌کند، ۲۵ توکن $CRUMB می‌پردازد و تحلیل شاعرانه دریافت می‌کند.',
-      en: 'An interactive experience inside the Arcade: guests upload a coffee cup photo, spend 25 $CRUMB, and receive a multimodal Gemini reading.',
+      fa: 'یکی از سرگرمی‌های داخل آرکید: مهمان عکس فنجان قهوه را بارگذاری می‌کند، ۲۵ توکن $CRUMB می‌پردازد و تصویر بدون نیاز به سرور، درون مرورگر تحلیل شده و فال شاعرانه نمایش داده می‌شود.',
+      en: 'An interactive experience inside the Arcade: guests upload a cup photo, spend 25 $CRUMB, and the app analyzes grounds right inside the browser—zero backend needed.',
     },
     options: {
       fa: [
-        'گزینه ۱ (فعلی): هزینه ۲۵ $CRUMB برای هر فال با مدل بینایی Gemini.',
-        'گزینه ۲: رایگان هنگام اسکن QR زیر فنجان قهوه ترک + دکمه ساخت کارت استوری اینستاگرام.',
+        'گزینه ۱ (فعلی): تحلیل ۱۰۰٪ مرورگری و بدون سرور (مناسب میزبانی استاتیک مثل GitHub Pages).',
+        'گزینه ۲: در صورت تمایل در آینده، اتصال اختیاری به سرویس ابری برای تحلیل چندوجهی تصویر + کارت استوری.',
       ],
       en: [
-        'Option A (Current): 25 $CRUMB per cup reading.',
-        'Option B: Free unlock with a Turkish coffee order + shareable Instagram Story card export.',
+        'Option A (Current): 100% headless browser-side pattern analysis (runs anywhere including GitHub Pages).',
+        'Option B: Optional future upgrade to a serverless vision endpoint + shareable Instagram Story card.',
       ],
     },
     recommendation: {

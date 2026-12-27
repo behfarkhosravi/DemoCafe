@@ -572,24 +572,11 @@ export const ArcadeView: React.FC = () => {
     setFalResult(null);
 
     try {
-      const res = await fetch('/api/fal-ghahve', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          imageBase64: cupPreviewUrl,
-          mimeType: cupMimeType,
-          question: falQuestion,
-          lang,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data?.result) {
-        throw new Error(data?.error || 'Failed to read coffee cup');
-      }
-      setFalResult(data.result as FalResult);
+      const { analyzeCoffeeCupHeadless } = await import('../utils/falReader');
+      const result = await analyzeCoffeeCupHeadless(cupPreviewUrl, falQuestion, lang);
+      setFalResult(result);
       haptic('heavy');
     } catch (err) {
-      // Refund 25 tokens cleanly if AI endpoint errors
       awardTokens(25, lang === 'fa' ? 'بازگشت توکن فال قهوه' : 'Fāl-e Ghahveh refund');
       setFalError(
         err instanceof Error
@@ -889,10 +876,10 @@ export const ArcadeView: React.FC = () => {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="font-mono text-xs text-[var(--accent)]">
-                  {lang === 'fa' ? 'پرداخت با ۲۵ $CRUMB · مدل هوش مصنوعی' : '25 $CRUMB · AI Vision Reading'}
+                  {lang === 'fa' ? 'پرداخت با ۲۵ $CRUMB · تحلیل تصویر فنجان' : '25 $CRUMB · Cup Pattern Reading'}
                 </p>
                 <h2 className="font-serif mt-1 text-2xl font-bold text-[var(--ink)]">
-                  {lang === 'fa' ? 'فال قهوه با تصویر فنجان شما' : 'AI Fāl-e Ghahveh'}
+                  {lang === 'fa' ? 'فال قهوه با تصویر فنجان شما' : 'Interactive Fāl-e Ghahveh'}
                 </h2>
               </div>
               <OwnerHintButton hintId="fal-ghahve" />
@@ -900,8 +887,8 @@ export const ArcadeView: React.FC = () => {
 
             <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
               {lang === 'fa'
-                ? 'از ته فنجان قهوه ترک خود عکس بگیرید یا تصویر نمونه را بسازید. هوش مصنوعی شکل‌های تفاله قهوه را تحلیل کرده و فال اختصاصی شما را می‌خواند.'
-                : 'Snap or upload a photo of your finished coffee cup (or generate a sample cup). The AI model reads the grounds and returns a poetic reading for 25 $CRUMB.'}
+                ? 'از ته فنجان قهوه ترک خود عکس بگیرید یا تصویر نمونه را بسازید. الگوی تفالهٔ داخل فنجان تحلیل شده و فال اختصاصی شما خوانده می‌شود.'
+                : 'Snap or upload a photo of your finished coffee cup (or generate a sample cup) to analyze the ground patterns and reveal your reading for 25 $CRUMB.'}
             </p>
 
             {/* Upload / Camera / Sample Controls */}
